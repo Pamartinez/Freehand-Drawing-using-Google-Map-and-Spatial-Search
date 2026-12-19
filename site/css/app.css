@@ -312,6 +312,9 @@ path.closer { stroke: var(--primary); stroke-width: 2px; stroke-dasharray: 3 8; 
 .prose code { font: 0.88em var(--mono); background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 6px; }
 .prose pre { margin: 1.2em 0 0; padding: 16px 18px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font: 0.86rem/1.6 var(--mono); }
 .prose pre code { background: none; padding: 0; font: inherit; }
+pre, code { font-variant-ligatures: none; }
+.prose .code-label { margin: 1.6em 0 0; font: 600 0.78rem var(--mono); letter-spacing: 0.02em; color: var(--muted); }
+.prose .code-label + pre { margin-top: 0.4em; }
 .topbar nav a[aria-current="page"] { color: var(--text); }
 
 .flow { list-style: none; margin: 1.6em 0 0; padding: 0; display: grid; gap: 8px; counter-reset: flow; }

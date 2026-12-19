@@ -3,13 +3,10 @@ import { ResultsPanel } from './results-panel.js';
 import { PipelinePanel } from './pipeline-panel.js';
 import { Autoplay, prefersReducedMotion } from './autoplay.js';
 import { detectServer, search, SearchError } from './api.js';
-import { renderSections } from './sections.js';
 import { initTheme } from './theme.js';
 
 const $ = (id) => document.getElementById(id);
 const AUSTIN = [30.285, -97.745];
-
-renderSections();
 
 const ACTIONS = [
   { id: 'draw', label: 'Draw', icon: 'i-pencil', cls: 'act-draw', toggle: true },

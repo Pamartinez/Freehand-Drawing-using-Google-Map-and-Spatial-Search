@@ -1,5 +1,9 @@
 # Freehand Search
 
+## Live demo
+
+**[Open the live demo](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)** and press **Watch it draw**, or draw your own loop. It runs entirely in your browser.
+
 Draw a loop on a map with a mouse or a finger and get only the listings inside it. The listings are made-up sample data around Austin, Texas.
 
 ![The demo after the Watch it draw run: a loop around downtown Austin, 60 matching pins, and the results list](docs/screenshot-desktop.png)
@@ -53,10 +57,6 @@ tools/generate-points.mjs   rebuilds the sample data
 - Drawing needs a pointer. The **Watch it draw** button shows the whole flow without one.
 - A shape that crosses the 180th meridian is not handled.
 - Leaflet and JSTS are copied into `site/vendor/` so the page needs no CDN. JSTS is under the Eclipse Distribution License 1.0; its license text sits next to it.
-
-## Source
-
-https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search
 
 ## License
 
