@@ -1,5 +1,6 @@
 import { MapDrawing } from './map-drawing.js';
 import { ResultsPanel } from './results-panel.js';
+import { PipelinePanel } from './pipeline-panel.js';
 import { Autoplay, prefersReducedMotion } from './autoplay.js';
 import { detectServer, search, SearchError } from './api.js';
 import { renderSections } from './sections.js';
@@ -50,6 +51,8 @@ const panel = new ResultsPanel({
   sheet: $('sheet'), handle: $('sheet-handle'), title: $('results-title'), list: $('results-list'),
   empty: $('results-empty'), via: $('via'), onSelect: (loc) => select(loc.id, true),
 });
+
+const pipeline = new PipelinePanel({ list: $('pipeline-list'), summary: $('pipeline-summary'), via: $('pipeline-via') });
 
 const say = (text) => { $('status').textContent = text; };
 
@@ -132,6 +135,8 @@ function resetResults() {
   selectedId = null;
   applied = false;
   panel.reset();
+  pipeline.reset();
+  $('see-steps').hidden = true;
   restyle();
 }
 
@@ -161,10 +166,12 @@ async function apply() {
   syncButtons();
   say('Searching…');
   try {
-    const { matches, via } = await search(drawing.getData(), locations);
+    const { matches, via, steps, totalMs } = await search(drawing.getData(), locations);
     matchedIds = new Set(matches.map((m) => m.id));
     applied = true;
     panel.show(matches, via);
+    pipeline.show({ steps, via, matches: matches.length, total: locations.length, totalMs });
+    $('see-steps').hidden = false;
     keepShapeVisible();
     popIn(matchedIds);
     say(matches.length ? `${matches.length} listings inside your shape.` : 'No listings inside that shape.');

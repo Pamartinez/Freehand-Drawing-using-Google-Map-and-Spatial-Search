@@ -48,7 +48,11 @@ export class ResultsPanel {
     this.titleEl.textContent = matches.length === 1 ? '1 listing inside your shape' : `${matches.length} listings inside your shape`;
     this.emptyEl.textContent = 'Nothing inside that shape. Try a bigger loop.';
     this.emptyEl.hidden = matches.length > 0;
-    this.viaEl.textContent = `Searched ${via}.`;
+    this.viaEl.textContent = `Searched ${via}. `;
+    const steps = document.createElement('a');
+    steps.href = '#pipeline';
+    steps.textContent = 'See the steps';
+    this.viaEl.append(steps);
     this.viaEl.hidden = false;
     this.setState(matches.length ? 'half' : 'peek');
     this.sheet.querySelector('.sheet-body').scrollTop = 0;

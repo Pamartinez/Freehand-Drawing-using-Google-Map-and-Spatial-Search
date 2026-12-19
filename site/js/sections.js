@@ -1,3 +1,5 @@
+import { pointInRing } from './spatial.js';
+
 const svg = (inner) =>
   `<svg viewBox="0 0 240 140" role="img" aria-hidden="true" focusable="false">${inner}</svg>`;
 
@@ -106,18 +108,16 @@ public string GetValidGeography(string area)
   {
     title: 'The same search in the browser',
     lang: 'JavaScript',
-    note: 'GitHub Pages cannot run C#, so this page does the same two steps in JavaScript when no server answers.',
-    code: `export function searchLocal(geographies, locations) {
-  const ring = toRing(geographies);
-  const error = validateRing(ring);
-  if (error) return { error, matches: [] };
-  const b = boundsOf(ring);
-  const matches = locations.filter((c) =>
-    c.latitude >= b.minLat && c.latitude <= b.maxLat &&
-    c.longitude >= b.minLng && c.longitude <= b.maxLng &&
-    pointInRing(c.longitude, c.latitude, ring));
-  return { error: null, matches };
-}`,
+    note: 'GitHub Pages cannot run C#, so this page runs the same stages with JSTS, a JavaScript port of the engine behind NetTopologySuite. It splits a crossing outline at its crossings, the way MakeValid() does.',
+    code: `const line = gf.createLineString(coords);
+const noded = line.union(line.getStartPoint());   // split at every crossing
+
+const polygonizer = new jsts.operation.polygonize.Polygonizer();
+polygonizer.add(noded);
+const shape = gf.createMultiPolygon(polygonizer.getPolygons().toArray());
+
+const matches = inBox.filter((c) =>
+  shape.intersects(gf.createPoint(new jsts.geom.Coordinate(c.longitude, c.latitude))));`,
   },
 ];
 
@@ -140,7 +140,31 @@ function renderSnippet({ title, lang, note, code }) {
   return d;
 }
 
+const HERO_LOOP = [[70, 180], [62, 120], [92, 70], [150, 48], [214, 58], [262, 96], [276, 150], [244, 202], [186, 224], [124, 220], [86, 204]];
+
+function heroDots() {
+  let seed = 7;
+  const next = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  return Array.from({ length: 58 }, () => [24 + next() * 332, 22 + next() * 236]);
+}
+
+function renderHeroArt() {
+  const ring = [...HERO_LOOP, HERO_LOOP[0]];
+  const d = HERO_LOOP.map(([x, y], k) => `${k ? 'L' : 'M'}${x} ${y}`).join('') + 'Z';
+  const roads = [[0, 70, 380, 54], [0, 168, 380, 190], [96, 0, 118, 280], [250, 0, 232, 280]]
+    .map(([x1, y1, x2, y2]) => `<path d="M${x1} ${y1} L${x2} ${y2}" class="h-road"/>`).join('');
+  const dots = heroDots().map(([x, y], k) => {
+    const hit = pointInRing(x, y, ring);
+    return `<circle class="${hit ? 'h-hit' : 'h-dot'}" style="--k:${k % 9}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${hit ? 5 : 3.6}"/>`;
+  }).join('');
+  const el = document.getElementById('hero-art');
+  if (!el) return;
+  el.innerHTML = `<svg viewBox="0 0 380 280" focusable="false"><rect class="h-bg" width="380" height="280" rx="22"/>${roads}
+    <path class="h-fill" d="${d}"/>${dots}<path class="h-loop" pathLength="1" d="${d}"/></svg>`;
+}
+
 export function renderSections() {
+  renderHeroArt();
   document.getElementById('steps').append(...STEPS.map(renderStep));
   const snippets = document.getElementById('snippets');
   snippets.append(...SNIPPETS.map(renderSnippet));

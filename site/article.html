@@ -61,7 +61,7 @@
 
       <ol class="flow" aria-label="Request flow">
         <li><strong>Browser</strong><span>Stroke becomes points plus a bounding box</span></li>
-        <li><strong>POST /api/search</strong><span>Or the same steps in JavaScript when no server answers</span></li>
+        <li><strong>POST /api/search</strong><span>Or the same steps in the browser when no server answers</span></li>
         <li><strong>ValidatePolygonIntersects</strong><span>Close the ring, need 3 distinct points</span></li>
         <li><strong>Spatial engine</strong><span>MakeValid, ReorientObject, keep the smaller area</span></li>
         <li><strong>Filter</strong><span>Box first, then STIntersects on what is left</span></li>
@@ -93,7 +93,7 @@
       <p>NetTopologySuite does flat maths, so winding order cannot turn the shape inside out. The tests still run every case in both directions. They also run each case against both engines, and three loops drawn over the sample data return the same listing IDs from both. Points that sit almost exactly on an edge could differ, because SQL geography curves its edges around the globe and NetTopologySuite draws straight lines. For city-sized shapes I have not seen it matter.</p>
 
       <h2>GitHub Pages cannot run C#</h2>
-      <p>The static version of this page is meant for GitHub Pages, which only serves files. When the page loads it asks <code>/api/info</code>. If a C# server answers, searches go there. If not, the page runs the same two filters in JavaScript: the bounding box, then ray casting. The results panel says which one answered. For the loop in the <em>Watch it draw</em> demo, the C# server and the browser both returned 60 listings.</p>
+      <p>The static version of this page is meant for GitHub Pages, which only serves files. When the page loads it asks <code>/api/info</code>. If a C# server answers, searches go there. If not, the page runs the same stages in the browser with JSTS, a JavaScript port of the library NetTopologySuite comes from. It closes the ring, splits an outline that crosses itself the way <code>MakeValid()</code> does, applies the bounding box, then tests each listing. Under the map the page lays those stages out, with a drawing of your own shape at each one. The results panel says which engine answered. For the loop in the <em>Watch it draw</em> demo, the C# server and the browser both returned 60 listings.</p>
 
       <h2>On a phone</h2>
       <p>Dragging a finger normally pans the map, so drawing needs its own mode. The Draw button switches it on. While it is on, one finger draws and the page does not scroll. Switch it off and the map pans and zooms as usual. It is the same idea as the checkbox in the original, with bigger targets. The results come up as a sheet from the bottom, and after a search the map moves the shape into the part you can still see.</p>
