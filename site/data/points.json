@@ -1,0 +1,1802 @@
+[
+ {
+  "id": 1,
+  "name": "3007 Cedar St",
+  "area": "Downtown",
+  "beds": 1,
+  "priceK": 740,
+  "latitude": 30.274629,
+  "longitude": -97.739722
+ },
+ {
+  "id": 2,
+  "name": "173 Juniper St",
+  "area": "Downtown",
+  "beds": 2,
+  "priceK": 820,
+  "latitude": 30.263001,
+  "longitude": -97.739775
+ },
+ {
+  "id": 3,
+  "name": "1805 Mesquite Dr",
+  "area": "Downtown",
+  "beds": 2,
+  "priceK": 850,
+  "latitude": 30.265326,
+  "longitude": -97.739695
+ },
+ {
+  "id": 4,
+  "name": "638 Elm Ln",
+  "area": "Downtown",
+  "beds": 2,
+  "priceK": 880,
+  "latitude": 30.260386,
+  "longitude": -97.73887
+ },
+ {
+  "id": 5,
+  "name": "3308 Pecan Ct",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 935,
+  "latitude": 30.272492,
+  "longitude": -97.742231
+ },
+ {
+  "id": 6,
+  "name": "3288 Elm Ln",
+  "area": "Downtown",
+  "beds": 1,
+  "priceK": 750,
+  "latitude": 30.270231,
+  "longitude": -97.741003
+ },
+ {
+  "id": 7,
+  "name": "638 Bluebonnet Ln",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 950,
+  "latitude": 30.263218,
+  "longitude": -97.748454
+ },
+ {
+  "id": 8,
+  "name": "2249 Cedar St",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 820,
+  "latitude": 30.263844,
+  "longitude": -97.747642
+ },
+ {
+  "id": 9,
+  "name": "2580 Oak St",
+  "area": "Downtown",
+  "beds": 1,
+  "priceK": 845,
+  "latitude": 30.26703,
+  "longitude": -97.749172
+ },
+ {
+  "id": 10,
+  "name": "3410 Willow Ct",
+  "area": "Downtown",
+  "beds": 2,
+  "priceK": 855,
+  "latitude": 30.265971,
+  "longitude": -97.738939
+ },
+ {
+  "id": 11,
+  "name": "2376 Elm Ct",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 990,
+  "latitude": 30.267893,
+  "longitude": -97.735884
+ },
+ {
+  "id": 12,
+  "name": "1020 Live Oak Ave",
+  "area": "Downtown",
+  "beds": 1,
+  "priceK": 795,
+  "latitude": 30.264795,
+  "longitude": -97.750737
+ },
+ {
+  "id": 13,
+  "name": "1131 Juniper Ave",
+  "area": "Downtown",
+  "beds": 1,
+  "priceK": 735,
+  "latitude": 30.258208,
+  "longitude": -97.744774
+ },
+ {
+  "id": 14,
+  "name": "1091 Live Oak Dr",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 910,
+  "latitude": 30.274937,
+  "longitude": -97.742564
+ },
+ {
+  "id": 15,
+  "name": "3913 Pecan Ave",
+  "area": "Downtown",
+  "beds": 4,
+  "priceK": 1065,
+  "latitude": 30.265815,
+  "longitude": -97.746716
+ },
+ {
+  "id": 16,
+  "name": "1892 Pecan Ct",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 855,
+  "latitude": 30.265454,
+  "longitude": -97.740635
+ },
+ {
+  "id": 17,
+  "name": "246 Willow Ave",
+  "area": "Downtown",
+  "beds": 4,
+  "priceK": 1050,
+  "latitude": 30.272992,
+  "longitude": -97.746269
+ },
+ {
+  "id": 18,
+  "name": "1758 Bluebonnet Dr",
+  "area": "Downtown",
+  "beds": 2,
+  "priceK": 835,
+  "latitude": 30.258843,
+  "longitude": -97.749856
+ },
+ {
+  "id": 19,
+  "name": "3120 Mesquite Ave",
+  "area": "Downtown",
+  "beds": 2,
+  "priceK": 910,
+  "latitude": 30.270451,
+  "longitude": -97.748681
+ },
+ {
+  "id": 20,
+  "name": "2980 Maple Ave",
+  "area": "Downtown",
+  "beds": 4,
+  "priceK": 1100,
+  "latitude": 30.259036,
+  "longitude": -97.753818
+ },
+ {
+  "id": 21,
+  "name": "2183 Willow Dr",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 900,
+  "latitude": 30.266345,
+  "longitude": -97.737886
+ },
+ {
+  "id": 22,
+  "name": "114 Elm Ln",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 940,
+  "latitude": 30.278403,
+  "longitude": -97.747798
+ },
+ {
+  "id": 23,
+  "name": "2744 Juniper Ave",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 905,
+  "latitude": 30.268263,
+  "longitude": -97.731508
+ },
+ {
+  "id": 24,
+  "name": "3374 Live Oak St",
+  "area": "Downtown",
+  "beds": 2,
+  "priceK": 860,
+  "latitude": 30.265754,
+  "longitude": -97.749764
+ },
+ {
+  "id": 25,
+  "name": "2375 Maple Dr",
+  "area": "Downtown",
+  "beds": 4,
+  "priceK": 1025,
+  "latitude": 30.274233,
+  "longitude": -97.747857
+ },
+ {
+  "id": 26,
+  "name": "3536 Oak Ct",
+  "area": "Downtown",
+  "beds": 3,
+  "priceK": 975,
+  "latitude": 30.268334,
+  "longitude": -97.74537
+ },
+ {
+  "id": 27,
+  "name": "2606 Willow St",
+  "area": "Downtown",
+  "beds": 5,
+  "priceK": 1115,
+  "latitude": 30.272718,
+  "longitude": -97.739929
+ },
+ {
+  "id": 28,
+  "name": "3138 Elm St",
+  "area": "Downtown",
+  "beds": 2,
+  "priceK": 885,
+  "latitude": 30.278825,
+  "longitude": -97.742956
+ },
+ {
+  "id": 29,
+  "name": "1131 Cedar Dr",
+  "area": "Downtown",
+  "beds": 1,
+  "priceK": 690,
+  "latitude": 30.26062,
+  "longitude": -97.738411
+ },
+ {
+  "id": 30,
+  "name": "876 Bluebonnet Dr",
+  "area": "Downtown",
+  "beds": 4,
+  "priceK": 995,
+  "latitude": 30.271348,
+  "longitude": -97.740551
+ },
+ {
+  "id": 31,
+  "name": "3501 Bluebonnet Dr",
+  "area": "Zilker",
+  "beds": 5,
+  "priceK": 1215,
+  "latitude": 30.26098,
+  "longitude": -97.782474
+ },
+ {
+  "id": 32,
+  "name": "3311 Willow St",
+  "area": "Zilker",
+  "beds": 4,
+  "priceK": 1250,
+  "latitude": 30.255163,
+  "longitude": -97.766672
+ },
+ {
+  "id": 33,
+  "name": "3633 Pecan Ave",
+  "area": "Zilker",
+  "beds": 1,
+  "priceK": 900,
+  "latitude": 30.261173,
+  "longitude": -97.767579
+ },
+ {
+  "id": 34,
+  "name": "1462 Mesquite St",
+  "area": "Zilker",
+  "beds": 4,
+  "priceK": 1170,
+  "latitude": 30.266863,
+  "longitude": -97.783123
+ },
+ {
+  "id": 35,
+  "name": "3301 Bluebonnet Ave",
+  "area": "Zilker",
+  "beds": 5,
+  "priceK": 1200,
+  "latitude": 30.265113,
+  "longitude": -97.767274
+ },
+ {
+  "id": 36,
+  "name": "2009 Willow Ct",
+  "area": "Zilker",
+  "beds": 4,
+  "priceK": 1245,
+  "latitude": 30.269582,
+  "longitude": -97.775795
+ },
+ {
+  "id": 37,
+  "name": "442 Willow Ave",
+  "area": "Zilker",
+  "beds": 3,
+  "priceK": 1035,
+  "latitude": 30.258454,
+  "longitude": -97.781992
+ },
+ {
+  "id": 38,
+  "name": "3895 Juniper Ln",
+  "area": "Zilker",
+  "beds": 3,
+  "priceK": 1105,
+  "latitude": 30.262191,
+  "longitude": -97.767466
+ },
+ {
+  "id": 39,
+  "name": "852 Live Oak Ave",
+  "area": "Zilker",
+  "beds": 1,
+  "priceK": 815,
+  "latitude": 30.271284,
+  "longitude": -97.757858
+ },
+ {
+  "id": 40,
+  "name": "2222 Mesquite Dr",
+  "area": "Zilker",
+  "beds": 5,
+  "priceK": 1220,
+  "latitude": 30.269998,
+  "longitude": -97.781603
+ },
+ {
+  "id": 41,
+  "name": "2589 Cedar Ct",
+  "area": "Zilker",
+  "beds": 1,
+  "priceK": 930,
+  "latitude": 30.26113,
+  "longitude": -97.77368
+ },
+ {
+  "id": 42,
+  "name": "3853 Cedar Dr",
+  "area": "Zilker",
+  "beds": 3,
+  "priceK": 1015,
+  "latitude": 30.272749,
+  "longitude": -97.77636
+ },
+ {
+  "id": 43,
+  "name": "3774 Pecan Dr",
+  "area": "Zilker",
+  "beds": 4,
+  "priceK": 1130,
+  "latitude": 30.265956,
+  "longitude": -97.765957
+ },
+ {
+  "id": 44,
+  "name": "114 Elm Ave",
+  "area": "Zilker",
+  "beds": 1,
+  "priceK": 1010,
+  "latitude": 30.276626,
+  "longitude": -97.776578
+ },
+ {
+  "id": 45,
+  "name": "2585 Cedar Ln",
+  "area": "Zilker",
+  "beds": 1,
+  "priceK": 930,
+  "latitude": 30.269164,
+  "longitude": -97.770874
+ },
+ {
+  "id": 46,
+  "name": "1889 Live Oak Ln",
+  "area": "Zilker",
+  "beds": 4,
+  "priceK": 1255,
+  "latitude": 30.260251,
+  "longitude": -97.774786
+ },
+ {
+  "id": 47,
+  "name": "1163 Oak Ct",
+  "area": "Zilker",
+  "beds": 4,
+  "priceK": 1175,
+  "latitude": 30.271594,
+  "longitude": -97.781302
+ },
+ {
+  "id": 48,
+  "name": "625 Elm St",
+  "area": "Zilker",
+  "beds": 3,
+  "priceK": 1120,
+  "latitude": 30.26468,
+  "longitude": -97.764201
+ },
+ {
+  "id": 49,
+  "name": "1711 Mesquite Ln",
+  "area": "Zilker",
+  "beds": 4,
+  "priceK": 1245,
+  "latitude": 30.273523,
+  "longitude": -97.779803
+ },
+ {
+  "id": 50,
+  "name": "3429 Willow St",
+  "area": "Zilker",
+  "beds": 1,
+  "priceK": 910,
+  "latitude": 30.267411,
+  "longitude": -97.771725
+ },
+ {
+  "id": 51,
+  "name": "2591 Elm St",
+  "area": "Zilker",
+  "beds": 1,
+  "priceK": 870,
+  "latitude": 30.265664,
+  "longitude": -97.771624
+ },
+ {
+  "id": 52,
+  "name": "1869 Willow Ct",
+  "area": "Zilker",
+  "beds": 3,
+  "priceK": 1050,
+  "latitude": 30.272376,
+  "longitude": -97.769951
+ },
+ {
+  "id": 53,
+  "name": "2227 Maple St",
+  "area": "Zilker",
+  "beds": 4,
+  "priceK": 1150,
+  "latitude": 30.26517,
+  "longitude": -97.773699
+ },
+ {
+  "id": 54,
+  "name": "3175 Maple Ct",
+  "area": "Zilker",
+  "beds": 3,
+  "priceK": 1065,
+  "latitude": 30.273945,
+  "longitude": -97.765157
+ },
+ {
+  "id": 55,
+  "name": "3004 Maple Ct",
+  "area": "Zilker",
+  "beds": 2,
+  "priceK": 935,
+  "latitude": 30.261629,
+  "longitude": -97.781652
+ },
+ {
+  "id": 56,
+  "name": "2937 Mesquite Dr",
+  "area": "East Austin",
+  "beds": 2,
+  "priceK": 660,
+  "latitude": 30.262027,
+  "longitude": -97.711409
+ },
+ {
+  "id": 57,
+  "name": "3467 Cedar Ave",
+  "area": "East Austin",
+  "beds": 1,
+  "priceK": 630,
+  "latitude": 30.25817,
+  "longitude": -97.705892
+ },
+ {
+  "id": 58,
+  "name": "705 Willow Dr",
+  "area": "East Austin",
+  "beds": 2,
+  "priceK": 720,
+  "latitude": 30.264668,
+  "longitude": -97.722161
+ },
+ {
+  "id": 59,
+  "name": "2222 Pecan Dr",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 720,
+  "latitude": 30.269056,
+  "longitude": -97.737218
+ },
+ {
+  "id": 60,
+  "name": "3893 Live Oak Ct",
+  "area": "East Austin",
+  "beds": 5,
+  "priceK": 985,
+  "latitude": 30.26165,
+  "longitude": -97.719855
+ },
+ {
+  "id": 61,
+  "name": "1838 Bluebonnet Ave",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 805,
+  "latitude": 30.269289,
+  "longitude": -97.732413
+ },
+ {
+  "id": 62,
+  "name": "472 Willow Ave",
+  "area": "East Austin",
+  "beds": 4,
+  "priceK": 880,
+  "latitude": 30.263094,
+  "longitude": -97.72452
+ },
+ {
+  "id": 63,
+  "name": "1042 Cedar Ct",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 810,
+  "latitude": 30.264209,
+  "longitude": -97.733851
+ },
+ {
+  "id": 64,
+  "name": "1876 Maple Ct",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 740,
+  "latitude": 30.260558,
+  "longitude": -97.723871
+ },
+ {
+  "id": 65,
+  "name": "2524 Mesquite Ct",
+  "area": "East Austin",
+  "beds": 5,
+  "priceK": 980,
+  "latitude": 30.258591,
+  "longitude": -97.718591
+ },
+ {
+  "id": 66,
+  "name": "101 Oak Ct",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 815,
+  "latitude": 30.263038,
+  "longitude": -97.728313
+ },
+ {
+  "id": 67,
+  "name": "1234 Oak Ave",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 770,
+  "latitude": 30.265652,
+  "longitude": -97.719382
+ },
+ {
+  "id": 68,
+  "name": "2803 Oak Ct",
+  "area": "East Austin",
+  "beds": 2,
+  "priceK": 610,
+  "latitude": 30.260966,
+  "longitude": -97.726936
+ },
+ {
+  "id": 69,
+  "name": "3884 Willow Dr",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 830,
+  "latitude": 30.262042,
+  "longitude": -97.714658
+ },
+ {
+  "id": 70,
+  "name": "2097 Oak St",
+  "area": "East Austin",
+  "beds": 4,
+  "priceK": 840,
+  "latitude": 30.253215,
+  "longitude": -97.72052
+ },
+ {
+  "id": 71,
+  "name": "1645 Willow Ct",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 845,
+  "latitude": 30.25985,
+  "longitude": -97.716541
+ },
+ {
+  "id": 72,
+  "name": "1861 Pecan Ln",
+  "area": "East Austin",
+  "beds": 5,
+  "priceK": 1015,
+  "latitude": 30.256091,
+  "longitude": -97.732531
+ },
+ {
+  "id": 73,
+  "name": "1351 Oak Ave",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 790,
+  "latitude": 30.270605,
+  "longitude": -97.715843
+ },
+ {
+  "id": 74,
+  "name": "2135 Elm Ln",
+  "area": "East Austin",
+  "beds": 2,
+  "priceK": 690,
+  "latitude": 30.26734,
+  "longitude": -97.710123
+ },
+ {
+  "id": 75,
+  "name": "2095 Bluebonnet Ct",
+  "area": "East Austin",
+  "beds": 2,
+  "priceK": 710,
+  "latitude": 30.269269,
+  "longitude": -97.71506
+ },
+ {
+  "id": 76,
+  "name": "3017 Juniper Ave",
+  "area": "East Austin",
+  "beds": 1,
+  "priceK": 630,
+  "latitude": 30.266145,
+  "longitude": -97.722137
+ },
+ {
+  "id": 77,
+  "name": "3034 Juniper Dr",
+  "area": "East Austin",
+  "beds": 4,
+  "priceK": 890,
+  "latitude": 30.266246,
+  "longitude": -97.728378
+ },
+ {
+  "id": 78,
+  "name": "769 Live Oak Ct",
+  "area": "East Austin",
+  "beds": 1,
+  "priceK": 670,
+  "latitude": 30.267127,
+  "longitude": -97.717101
+ },
+ {
+  "id": 79,
+  "name": "3381 Bluebonnet Dr",
+  "area": "East Austin",
+  "beds": 3,
+  "priceK": 795,
+  "latitude": 30.262373,
+  "longitude": -97.726669
+ },
+ {
+  "id": 80,
+  "name": "3410 Willow Ln",
+  "area": "East Austin",
+  "beds": 5,
+  "priceK": 945,
+  "latitude": 30.266345,
+  "longitude": -97.710233
+ },
+ {
+  "id": 81,
+  "name": "2415 Pecan Ln",
+  "area": "East Austin",
+  "beds": 5,
+  "priceK": 1005,
+  "latitude": 30.266929,
+  "longitude": -97.714492
+ },
+ {
+  "id": 82,
+  "name": "3424 Juniper Ln",
+  "area": "East Austin",
+  "beds": 2,
+  "priceK": 740,
+  "latitude": 30.277292,
+  "longitude": -97.717436
+ },
+ {
+  "id": 83,
+  "name": "3374 Maple Ave",
+  "area": "East Austin",
+  "beds": 1,
+  "priceK": 585,
+  "latitude": 30.261627,
+  "longitude": -97.730097
+ },
+ {
+  "id": 84,
+  "name": "1154 Elm Ln",
+  "area": "East Austin",
+  "beds": 4,
+  "priceK": 940,
+  "latitude": 30.267904,
+  "longitude": -97.711301
+ },
+ {
+  "id": 85,
+  "name": "1755 Pecan Ct",
+  "area": "East Austin",
+  "beds": 2,
+  "priceK": 670,
+  "latitude": 30.26362,
+  "longitude": -97.724417
+ },
+ {
+  "id": 86,
+  "name": "905 Oak Ct",
+  "area": "Hyde Park",
+  "beds": 2,
+  "priceK": 720,
+  "latitude": 30.31135,
+  "longitude": -97.727107
+ },
+ {
+  "id": 87,
+  "name": "919 Oak Ln",
+  "area": "Hyde Park",
+  "beds": 2,
+  "priceK": 855,
+  "latitude": 30.296296,
+  "longitude": -97.722076
+ },
+ {
+  "id": 88,
+  "name": "3140 Pecan Dr",
+  "area": "Hyde Park",
+  "beds": 1,
+  "priceK": 625,
+  "latitude": 30.306838,
+  "longitude": -97.735821
+ },
+ {
+  "id": 89,
+  "name": "385 Oak Dr",
+  "area": "Hyde Park",
+  "beds": 5,
+  "priceK": 1050,
+  "latitude": 30.299083,
+  "longitude": -97.716382
+ },
+ {
+  "id": 90,
+  "name": "587 Oak Dr",
+  "area": "Hyde Park",
+  "beds": 1,
+  "priceK": 660,
+  "latitude": 30.308415,
+  "longitude": -97.730095
+ },
+ {
+  "id": 91,
+  "name": "3637 Oak Dr",
+  "area": "Hyde Park",
+  "beds": 4,
+  "priceK": 885,
+  "latitude": 30.312245,
+  "longitude": -97.711335
+ },
+ {
+  "id": 92,
+  "name": "1632 Maple St",
+  "area": "Hyde Park",
+  "beds": 5,
+  "priceK": 1050,
+  "latitude": 30.308762,
+  "longitude": -97.718272
+ },
+ {
+  "id": 93,
+  "name": "2516 Elm Ave",
+  "area": "Hyde Park",
+  "beds": 5,
+  "priceK": 1090,
+  "latitude": 30.305683,
+  "longitude": -97.715619
+ },
+ {
+  "id": 94,
+  "name": "3023 Pecan Dr",
+  "area": "Hyde Park",
+  "beds": 1,
+  "priceK": 675,
+  "latitude": 30.309002,
+  "longitude": -97.731381
+ },
+ {
+  "id": 95,
+  "name": "625 Cedar Ave",
+  "area": "Hyde Park",
+  "beds": 1,
+  "priceK": 695,
+  "latitude": 30.311738,
+  "longitude": -97.727606
+ },
+ {
+  "id": 96,
+  "name": "1570 Mesquite Ave",
+  "area": "Hyde Park",
+  "beds": 1,
+  "priceK": 680,
+  "latitude": 30.309691,
+  "longitude": -97.735137
+ },
+ {
+  "id": 97,
+  "name": "1629 Pecan Ln",
+  "area": "Hyde Park",
+  "beds": 5,
+  "priceK": 1090,
+  "latitude": 30.308186,
+  "longitude": -97.724357
+ },
+ {
+  "id": 98,
+  "name": "1941 Pecan Ave",
+  "area": "Hyde Park",
+  "beds": 5,
+  "priceK": 1060,
+  "latitude": 30.301826,
+  "longitude": -97.728945
+ },
+ {
+  "id": 99,
+  "name": "1453 Cedar Ct",
+  "area": "Hyde Park",
+  "beds": 2,
+  "priceK": 775,
+  "latitude": 30.299241,
+  "longitude": -97.727619
+ },
+ {
+  "id": 100,
+  "name": "1068 Oak Ave",
+  "area": "Hyde Park",
+  "beds": 5,
+  "priceK": 1030,
+  "latitude": 30.302839,
+  "longitude": -97.723895
+ },
+ {
+  "id": 101,
+  "name": "3884 Bluebonnet Ct",
+  "area": "Hyde Park",
+  "beds": 1,
+  "priceK": 660,
+  "latitude": 30.297555,
+  "longitude": -97.726828
+ },
+ {
+  "id": 102,
+  "name": "3742 Oak Dr",
+  "area": "Hyde Park",
+  "beds": 4,
+  "priceK": 955,
+  "latitude": 30.311601,
+  "longitude": -97.720767
+ },
+ {
+  "id": 103,
+  "name": "1068 Willow Dr",
+  "area": "Hyde Park",
+  "beds": 4,
+  "priceK": 870,
+  "latitude": 30.306217,
+  "longitude": -97.723105
+ },
+ {
+  "id": 104,
+  "name": "3117 Bluebonnet St",
+  "area": "Hyde Park",
+  "beds": 1,
+  "priceK": 635,
+  "latitude": 30.308421,
+  "longitude": -97.732026
+ },
+ {
+  "id": 105,
+  "name": "814 Pecan Ct",
+  "area": "Hyde Park",
+  "beds": 3,
+  "priceK": 820,
+  "latitude": 30.309755,
+  "longitude": -97.71826
+ },
+ {
+  "id": 106,
+  "name": "204 Live Oak Ct",
+  "area": "Hyde Park",
+  "beds": 4,
+  "priceK": 920,
+  "latitude": 30.300043,
+  "longitude": -97.726828
+ },
+ {
+  "id": 107,
+  "name": "3191 Live Oak Ct",
+  "area": "Hyde Park",
+  "beds": 5,
+  "priceK": 1040,
+  "latitude": 30.301133,
+  "longitude": -97.725793
+ },
+ {
+  "id": 108,
+  "name": "3880 Pecan Ln",
+  "area": "Hyde Park",
+  "beds": 3,
+  "priceK": 825,
+  "latitude": 30.301652,
+  "longitude": -97.730012
+ },
+ {
+  "id": 109,
+  "name": "528 Oak Dr",
+  "area": "Hyde Park",
+  "beds": 3,
+  "priceK": 825,
+  "latitude": 30.299753,
+  "longitude": -97.726886
+ },
+ {
+  "id": 110,
+  "name": "3580 Oak Ln",
+  "area": "Hyde Park",
+  "beds": 1,
+  "priceK": 705,
+  "latitude": 30.300867,
+  "longitude": -97.723108
+ },
+ {
+  "id": 111,
+  "name": "817 Bluebonnet St",
+  "area": "Mueller",
+  "beds": 3,
+  "priceK": 815,
+  "latitude": 30.299153,
+  "longitude": -97.713414
+ },
+ {
+  "id": 112,
+  "name": "499 Willow St",
+  "area": "Mueller",
+  "beds": 1,
+  "priceK": 710,
+  "latitude": 30.295447,
+  "longitude": -97.709333
+ },
+ {
+  "id": 113,
+  "name": "409 Cedar Ct",
+  "area": "Mueller",
+  "beds": 2,
+  "priceK": 900,
+  "latitude": 30.296211,
+  "longitude": -97.702936
+ },
+ {
+  "id": 114,
+  "name": "3695 Maple Dr",
+  "area": "Mueller",
+  "beds": 4,
+  "priceK": 925,
+  "latitude": 30.304487,
+  "longitude": -97.706589
+ },
+ {
+  "id": 115,
+  "name": "3517 Live Oak Dr",
+  "area": "Mueller",
+  "beds": 3,
+  "priceK": 930,
+  "latitude": 30.301342,
+  "longitude": -97.710699
+ },
+ {
+  "id": 116,
+  "name": "2787 Bluebonnet Ln",
+  "area": "Mueller",
+  "beds": 2,
+  "priceK": 780,
+  "latitude": 30.29762,
+  "longitude": -97.708468
+ },
+ {
+  "id": 117,
+  "name": "2715 Live Oak Ln",
+  "area": "Mueller",
+  "beds": 2,
+  "priceK": 760,
+  "latitude": 30.304696,
+  "longitude": -97.698639
+ },
+ {
+  "id": 118,
+  "name": "3053 Juniper St",
+  "area": "Mueller",
+  "beds": 2,
+  "priceK": 815,
+  "latitude": 30.296218,
+  "longitude": -97.699249
+ },
+ {
+  "id": 119,
+  "name": "2338 Juniper Ct",
+  "area": "Mueller",
+  "beds": 1,
+  "priceK": 645,
+  "latitude": 30.295864,
+  "longitude": -97.706379
+ },
+ {
+  "id": 120,
+  "name": "2034 Oak Ct",
+  "area": "Mueller",
+  "beds": 3,
+  "priceK": 855,
+  "latitude": 30.294088,
+  "longitude": -97.707899
+ },
+ {
+  "id": 121,
+  "name": "2881 Bluebonnet Ln",
+  "area": "Mueller",
+  "beds": 5,
+  "priceK": 1045,
+  "latitude": 30.299872,
+  "longitude": -97.708227
+ },
+ {
+  "id": 122,
+  "name": "1231 Maple Ln",
+  "area": "Mueller",
+  "beds": 3,
+  "priceK": 900,
+  "latitude": 30.293475,
+  "longitude": -97.698071
+ },
+ {
+  "id": 123,
+  "name": "1000 Mesquite St",
+  "area": "Mueller",
+  "beds": 1,
+  "priceK": 655,
+  "latitude": 30.296184,
+  "longitude": -97.701183
+ },
+ {
+  "id": 124,
+  "name": "2206 Willow Dr",
+  "area": "Mueller",
+  "beds": 3,
+  "priceK": 910,
+  "latitude": 30.296063,
+  "longitude": -97.700106
+ },
+ {
+  "id": 125,
+  "name": "1214 Cedar Ave",
+  "area": "Mueller",
+  "beds": 4,
+  "priceK": 1020,
+  "latitude": 30.299703,
+  "longitude": -97.70493
+ },
+ {
+  "id": 126,
+  "name": "2681 Cedar Ln",
+  "area": "Mueller",
+  "beds": 2,
+  "priceK": 760,
+  "latitude": 30.302973,
+  "longitude": -97.701034
+ },
+ {
+  "id": 127,
+  "name": "300 Oak Ln",
+  "area": "Mueller",
+  "beds": 1,
+  "priceK": 780,
+  "latitude": 30.297768,
+  "longitude": -97.695842
+ },
+ {
+  "id": 128,
+  "name": "441 Juniper Ct",
+  "area": "Mueller",
+  "beds": 3,
+  "priceK": 860,
+  "latitude": 30.296762,
+  "longitude": -97.71057
+ },
+ {
+  "id": 129,
+  "name": "2898 Cedar Ln",
+  "area": "Mueller",
+  "beds": 2,
+  "priceK": 830,
+  "latitude": 30.304156,
+  "longitude": -97.705978
+ },
+ {
+  "id": 130,
+  "name": "1131 Maple Ln",
+  "area": "Mueller",
+  "beds": 4,
+  "priceK": 950,
+  "latitude": 30.295427,
+  "longitude": -97.706118
+ },
+ {
+  "id": 131,
+  "name": "2009 Pecan St",
+  "area": "Mueller",
+  "beds": 5,
+  "priceK": 1065,
+  "latitude": 30.29608,
+  "longitude": -97.691086
+ },
+ {
+  "id": 132,
+  "name": "2655 Bluebonnet St",
+  "area": "Mueller",
+  "beds": 5,
+  "priceK": 1035,
+  "latitude": 30.307399,
+  "longitude": -97.698771
+ },
+ {
+  "id": 133,
+  "name": "2392 Willow St",
+  "area": "Mueller",
+  "beds": 3,
+  "priceK": 885,
+  "latitude": 30.295194,
+  "longitude": -97.695602
+ },
+ {
+  "id": 134,
+  "name": "2982 Cedar Ct",
+  "area": "Mueller",
+  "beds": 3,
+  "priceK": 870,
+  "latitude": 30.295551,
+  "longitude": -97.711305
+ },
+ {
+  "id": 135,
+  "name": "1071 Maple Dr",
+  "area": "Mueller",
+  "beds": 5,
+  "priceK": 1120,
+  "latitude": 30.295585,
+  "longitude": -97.698647
+ },
+ {
+  "id": 136,
+  "name": "137 Pecan Ct",
+  "area": "South Congress",
+  "beds": 1,
+  "priceK": 780,
+  "latitude": 30.251689,
+  "longitude": -97.747189
+ },
+ {
+  "id": 137,
+  "name": "2929 Juniper St",
+  "area": "South Congress",
+  "beds": 5,
+  "priceK": 1220,
+  "latitude": 30.239282,
+  "longitude": -97.759032
+ },
+ {
+  "id": 138,
+  "name": "3911 Oak Ave",
+  "area": "South Congress",
+  "beds": 5,
+  "priceK": 1105,
+  "latitude": 30.25856,
+  "longitude": -97.760575
+ },
+ {
+  "id": 139,
+  "name": "1210 Live Oak Ln",
+  "area": "South Congress",
+  "beds": 5,
+  "priceK": 1160,
+  "latitude": 30.249248,
+  "longitude": -97.743255
+ },
+ {
+  "id": 140,
+  "name": "753 Mesquite Dr",
+  "area": "South Congress",
+  "beds": 1,
+  "priceK": 815,
+  "latitude": 30.243847,
+  "longitude": -97.745305
+ },
+ {
+  "id": 141,
+  "name": "918 Elm Ct",
+  "area": "South Congress",
+  "beds": 5,
+  "priceK": 1115,
+  "latitude": 30.248385,
+  "longitude": -97.755499
+ },
+ {
+  "id": 142,
+  "name": "572 Cedar Ln",
+  "area": "South Congress",
+  "beds": 2,
+  "priceK": 850,
+  "latitude": 30.24917,
+  "longitude": -97.759907
+ },
+ {
+  "id": 143,
+  "name": "3219 Live Oak Ave",
+  "area": "South Congress",
+  "beds": 1,
+  "priceK": 810,
+  "latitude": 30.246533,
+  "longitude": -97.755639
+ },
+ {
+  "id": 144,
+  "name": "1641 Willow Ct",
+  "area": "South Congress",
+  "beds": 4,
+  "priceK": 1115,
+  "latitude": 30.252587,
+  "longitude": -97.753599
+ },
+ {
+  "id": 145,
+  "name": "1541 Maple Ct",
+  "area": "South Congress",
+  "beds": 3,
+  "priceK": 1020,
+  "latitude": 30.243969,
+  "longitude": -97.748234
+ },
+ {
+  "id": 146,
+  "name": "2291 Pecan St",
+  "area": "South Congress",
+  "beds": 2,
+  "priceK": 870,
+  "latitude": 30.249594,
+  "longitude": -97.742284
+ },
+ {
+  "id": 147,
+  "name": "1072 Bluebonnet Ln",
+  "area": "South Congress",
+  "beds": 5,
+  "priceK": 1085,
+  "latitude": 30.249406,
+  "longitude": -97.738531
+ },
+ {
+  "id": 148,
+  "name": "917 Willow Ln",
+  "area": "South Congress",
+  "beds": 2,
+  "priceK": 870,
+  "latitude": 30.244125,
+  "longitude": -97.753552
+ },
+ {
+  "id": 149,
+  "name": "3159 Pecan Ln",
+  "area": "South Congress",
+  "beds": 4,
+  "priceK": 1035,
+  "latitude": 30.252997,
+  "longitude": -97.743466
+ },
+ {
+  "id": 150,
+  "name": "3771 Cedar Ave",
+  "area": "South Congress",
+  "beds": 2,
+  "priceK": 920,
+  "latitude": 30.248549,
+  "longitude": -97.749684
+ },
+ {
+  "id": 151,
+  "name": "1412 Cedar Ln",
+  "area": "South Congress",
+  "beds": 3,
+  "priceK": 975,
+  "latitude": 30.253332,
+  "longitude": -97.758661
+ },
+ {
+  "id": 152,
+  "name": "1570 Maple Ln",
+  "area": "South Congress",
+  "beds": 4,
+  "priceK": 1040,
+  "latitude": 30.247675,
+  "longitude": -97.748645
+ },
+ {
+  "id": 153,
+  "name": "1203 Mesquite Ave",
+  "area": "South Congress",
+  "beds": 2,
+  "priceK": 830,
+  "latitude": 30.248436,
+  "longitude": -97.747426
+ },
+ {
+  "id": 154,
+  "name": "688 Willow Ln",
+  "area": "South Congress",
+  "beds": 5,
+  "priceK": 1215,
+  "latitude": 30.243748,
+  "longitude": -97.758089
+ },
+ {
+  "id": 155,
+  "name": "162 Mesquite St",
+  "area": "South Congress",
+  "beds": 2,
+  "priceK": 870,
+  "latitude": 30.244774,
+  "longitude": -97.750759
+ },
+ {
+  "id": 156,
+  "name": "3665 Mesquite Ave",
+  "area": "South Congress",
+  "beds": 3,
+  "priceK": 1055,
+  "latitude": 30.247452,
+  "longitude": -97.753357
+ },
+ {
+  "id": 157,
+  "name": "3783 Juniper Dr",
+  "area": "South Congress",
+  "beds": 2,
+  "priceK": 890,
+  "latitude": 30.248249,
+  "longitude": -97.755345
+ },
+ {
+  "id": 158,
+  "name": "1396 Willow St",
+  "area": "South Congress",
+  "beds": 1,
+  "priceK": 795,
+  "latitude": 30.241907,
+  "longitude": -97.754479
+ },
+ {
+  "id": 159,
+  "name": "2018 Juniper Ct",
+  "area": "South Congress",
+  "beds": 1,
+  "priceK": 850,
+  "latitude": 30.237199,
+  "longitude": -97.759556
+ },
+ {
+  "id": 160,
+  "name": "441 Maple St",
+  "area": "South Congress",
+  "beds": 4,
+  "priceK": 1110,
+  "latitude": 30.254672,
+  "longitude": -97.74917
+ },
+ {
+  "id": 161,
+  "name": "482 Bluebonnet Dr",
+  "area": "Tarrytown",
+  "beds": 1,
+  "priceK": 1160,
+  "latitude": 30.301401,
+  "longitude": -97.759453
+ },
+ {
+  "id": 162,
+  "name": "3521 Maple St",
+  "area": "Tarrytown",
+  "beds": 1,
+  "priceK": 1245,
+  "latitude": 30.298741,
+  "longitude": -97.766834
+ },
+ {
+  "id": 163,
+  "name": "950 Maple Ct",
+  "area": "Tarrytown",
+  "beds": 5,
+  "priceK": 1610,
+  "latitude": 30.30207,
+  "longitude": -97.760783
+ },
+ {
+  "id": 164,
+  "name": "1715 Elm Ave",
+  "area": "Tarrytown",
+  "beds": 4,
+  "priceK": 1490,
+  "latitude": 30.302548,
+  "longitude": -97.769563
+ },
+ {
+  "id": 165,
+  "name": "1358 Juniper Ct",
+  "area": "Tarrytown",
+  "beds": 3,
+  "priceK": 1405,
+  "latitude": 30.300858,
+  "longitude": -97.771981
+ },
+ {
+  "id": 166,
+  "name": "1765 Bluebonnet Ct",
+  "area": "Tarrytown",
+  "beds": 1,
+  "priceK": 1185,
+  "latitude": 30.304963,
+  "longitude": -97.777136
+ },
+ {
+  "id": 167,
+  "name": "3604 Pecan Ct",
+  "area": "Tarrytown",
+  "beds": 5,
+  "priceK": 1545,
+  "latitude": 30.309853,
+  "longitude": -97.772169
+ },
+ {
+  "id": 168,
+  "name": "2674 Bluebonnet Ave",
+  "area": "Tarrytown",
+  "beds": 2,
+  "priceK": 1280,
+  "latitude": 30.295295,
+  "longitude": -97.769018
+ },
+ {
+  "id": 169,
+  "name": "1846 Elm Ln",
+  "area": "Tarrytown",
+  "beds": 1,
+  "priceK": 1195,
+  "latitude": 30.295584,
+  "longitude": -97.752159
+ },
+ {
+  "id": 170,
+  "name": "3506 Maple St",
+  "area": "Tarrytown",
+  "beds": 2,
+  "priceK": 1215,
+  "latitude": 30.30729,
+  "longitude": -97.758363
+ },
+ {
+  "id": 171,
+  "name": "2002 Maple St",
+  "area": "Tarrytown",
+  "beds": 4,
+  "priceK": 1495,
+  "latitude": 30.296013,
+  "longitude": -97.758446
+ },
+ {
+  "id": 172,
+  "name": "3385 Mesquite St",
+  "area": "Tarrytown",
+  "beds": 1,
+  "priceK": 1145,
+  "latitude": 30.31113,
+  "longitude": -97.781014
+ },
+ {
+  "id": 173,
+  "name": "2253 Mesquite Dr",
+  "area": "Tarrytown",
+  "beds": 2,
+  "priceK": 1290,
+  "latitude": 30.312544,
+  "longitude": -97.772217
+ },
+ {
+  "id": 174,
+  "name": "1496 Cedar Ct",
+  "area": "Tarrytown",
+  "beds": 1,
+  "priceK": 1250,
+  "latitude": 30.303436,
+  "longitude": -97.774498
+ },
+ {
+  "id": 175,
+  "name": "839 Juniper St",
+  "area": "Tarrytown",
+  "beds": 1,
+  "priceK": 1210,
+  "latitude": 30.310014,
+  "longitude": -97.764344
+ },
+ {
+  "id": 176,
+  "name": "986 Elm Ln",
+  "area": "Tarrytown",
+  "beds": 5,
+  "priceK": 1580,
+  "latitude": 30.298265,
+  "longitude": -97.765032
+ },
+ {
+  "id": 177,
+  "name": "3863 Cedar Ave",
+  "area": "Tarrytown",
+  "beds": 2,
+  "priceK": 1295,
+  "latitude": 30.306702,
+  "longitude": -97.761386
+ },
+ {
+  "id": 178,
+  "name": "1163 Mesquite St",
+  "area": "Tarrytown",
+  "beds": 1,
+  "priceK": 1180,
+  "latitude": 30.300115,
+  "longitude": -97.76852
+ },
+ {
+  "id": 179,
+  "name": "1887 Juniper Ln",
+  "area": "Tarrytown",
+  "beds": 5,
+  "priceK": 1510,
+  "latitude": 30.302322,
+  "longitude": -97.768592
+ },
+ {
+  "id": 180,
+  "name": "1393 Maple St",
+  "area": "Tarrytown",
+  "beds": 3,
+  "priceK": 1355,
+  "latitude": 30.303917,
+  "longitude": -97.779553
+ },
+ {
+  "id": 181,
+  "name": "1135 Cedar Ave",
+  "area": "Barton Hills",
+  "beds": 5,
+  "priceK": 1340,
+  "latitude": 30.241025,
+  "longitude": -97.776897
+ },
+ {
+  "id": 182,
+  "name": "1107 Juniper Ln",
+  "area": "Barton Hills",
+  "beds": 2,
+  "priceK": 1075,
+  "latitude": 30.249043,
+  "longitude": -97.80041
+ },
+ {
+  "id": 183,
+  "name": "3991 Juniper Ln",
+  "area": "Barton Hills",
+  "beds": 3,
+  "priceK": 1110,
+  "latitude": 30.2494,
+  "longitude": -97.789923
+ },
+ {
+  "id": 184,
+  "name": "3695 Cedar St",
+  "area": "Barton Hills",
+  "beds": 2,
+  "priceK": 1035,
+  "latitude": 30.2483,
+  "longitude": -97.780057
+ },
+ {
+  "id": 185,
+  "name": "1202 Willow Ave",
+  "area": "Barton Hills",
+  "beds": 4,
+  "priceK": 1235,
+  "latitude": 30.243476,
+  "longitude": -97.78898
+ },
+ {
+  "id": 186,
+  "name": "908 Maple Ln",
+  "area": "Barton Hills",
+  "beds": 1,
+  "priceK": 1015,
+  "latitude": 30.257935,
+  "longitude": -97.799149
+ },
+ {
+  "id": 187,
+  "name": "3073 Mesquite Ave",
+  "area": "Barton Hills",
+  "beds": 3,
+  "priceK": 1215,
+  "latitude": 30.256715,
+  "longitude": -97.793065
+ },
+ {
+  "id": 188,
+  "name": "158 Cedar Dr",
+  "area": "Barton Hills",
+  "beds": 1,
+  "priceK": 1080,
+  "latitude": 30.252629,
+  "longitude": -97.778025
+ },
+ {
+  "id": 189,
+  "name": "472 Maple Ave",
+  "area": "Barton Hills",
+  "beds": 1,
+  "priceK": 1010,
+  "latitude": 30.24102,
+  "longitude": -97.799865
+ },
+ {
+  "id": 190,
+  "name": "1117 Oak St",
+  "area": "Barton Hills",
+  "beds": 4,
+  "priceK": 1205,
+  "latitude": 30.251505,
+  "longitude": -97.791716
+ },
+ {
+  "id": 191,
+  "name": "3828 Cedar St",
+  "area": "Barton Hills",
+  "beds": 3,
+  "priceK": 1130,
+  "latitude": 30.25573,
+  "longitude": -97.785751
+ },
+ {
+  "id": 192,
+  "name": "3520 Maple Ln",
+  "area": "Barton Hills",
+  "beds": 5,
+  "priceK": 1405,
+  "latitude": 30.255119,
+  "longitude": -97.783937
+ },
+ {
+  "id": 193,
+  "name": "229 Cedar Ln",
+  "area": "Barton Hills",
+  "beds": 3,
+  "priceK": 1180,
+  "latitude": 30.242622,
+  "longitude": -97.782783
+ },
+ {
+  "id": 194,
+  "name": "3261 Bluebonnet Dr",
+  "area": "Barton Hills",
+  "beds": 4,
+  "priceK": 1275,
+  "latitude": 30.254468,
+  "longitude": -97.776092
+ },
+ {
+  "id": 195,
+  "name": "227 Bluebonnet St",
+  "area": "Barton Hills",
+  "beds": 3,
+  "priceK": 1180,
+  "latitude": 30.250911,
+  "longitude": -97.779709
+ },
+ {
+  "id": 196,
+  "name": "196 Oak Ave",
+  "area": "Barton Hills",
+  "beds": 1,
+  "priceK": 985,
+  "latitude": 30.248984,
+  "longitude": -97.779273
+ },
+ {
+  "id": 197,
+  "name": "2732 Live Oak Ct",
+  "area": "Barton Hills",
+  "beds": 2,
+  "priceK": 1065,
+  "latitude": 30.257248,
+  "longitude": -97.776964
+ },
+ {
+  "id": 198,
+  "name": "2042 Maple Ln",
+  "area": "Barton Hills",
+  "beds": 2,
+  "priceK": 1105,
+  "latitude": 30.255539,
+  "longitude": -97.783258
+ },
+ {
+  "id": 199,
+  "name": "2817 Willow Ct",
+  "area": "Barton Hills",
+  "beds": 5,
+  "priceK": 1400,
+  "latitude": 30.246722,
+  "longitude": -97.786671
+ },
+ {
+  "id": 200,
+  "name": "977 Pecan Ave",
+  "area": "Barton Hills",
+  "beds": 1,
+  "priceK": 970,
+  "latitude": 30.25444,
+  "longitude": -97.778514
+ }
+]

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Searching a map by drawing on it | Freehand Search</title>
+  <meta name="description" content="How a freehand map search works: drawing the shape, fixing its winding order, and searching inside it in C# and JavaScript.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 20c3-9 6-11 9-8s3 7 9-1' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module">import { initTheme } from './js/theme.js'; initTheme();</script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Freehand Search, home">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--primary)"/><path d="M7 20c3-9 6-11 9-8s3 7 9-1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span>Freehand Search</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="index.html#demo">Demo</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#code">Code</a>
+      <a href="article.html" aria-current="page">Article</a>
+      <a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search">GitHub</a>
+    </nav>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <article class="prose">
+      <h1>Searching a map by drawing on it</h1>
+
+      <h2>Why I built it</h2>
+      <p>I built this for a website that already let people search by radius: pick a point, pick a distance, get everything inside the circle. The people running the site wanted something looser. They wanted visitors to draw the area they meant, freehand, right on the map. A circle is a poor fit for a neighbourhood, a stretch of river, or the half of town you would actually drive to.</p>
+      <p>This project is a rebuild of that idea. The first version ran on Google Maps and .NET Framework. This one runs on Leaflet and OpenStreetMap, so it needs no API key, and it targets .NET 10. The listings you see in the demo are made up.</p>
+
+      <h2>What happens when you draw</h2>
+      <p>You press and drag. A line follows the pointer. When you let go, the last point joins the first and the line becomes a closed shape. In code that is a polyline that gets swapped for a polygon on pointer up.</p>
+      <p>The first version listened for <code>mousedown</code>, <code>mousemove</code> and <code>mouseup</code>, with <code>touchstart</code> added for phones. This one uses pointer events, which cover mouse, touch and pen with a single set of handlers. While you draw, the map stops panning. Otherwise your finger would drag the map instead of drawing on it.</p>
+      <p>Two small guards keep stray input out. Escape cancels a stroke in progress, and a stroke smaller than about 24 pixels in both directions is thrown away, so a stray click never turns into a search.</p>
+
+      <h2>What goes to the server</h2>
+      <p>Two things go over: the points along your stroke, and the smallest box that contains them (minimum and maximum latitude and longitude). Most listings are nowhere near the drawing, and comparing four numbers is far cheaper than testing a polygon, so the box does the first cut.</p>
+
+      <ol class="flow" aria-label="Request flow">
+        <li><strong>Browser</strong><span>Stroke becomes points plus a bounding box</span></li>
+        <li><strong>POST /api/search</strong><span>Or the same steps in JavaScript when no server answers</span></li>
+        <li><strong>ValidatePolygonIntersects</strong><span>Close the ring, need 3 distinct points</span></li>
+        <li><strong>Spatial engine</strong><span>MakeValid, ReorientObject, keep the smaller area</span></li>
+        <li><strong>Filter</strong><span>Box first, then STIntersects on what is left</span></li>
+        <li><strong>Matches</strong><span>Back to the page as JSON</span></li>
+      </ol>
+
+      <h2>The part that goes wrong: which way you drew</h2>
+      <p>The original article notes that the same drawing gives very different results depending on whether it was started from the left or from the right. The cause is how SQL Server's <code>geography</code> type reads a ring. The order of the points decides which side is the inside. Go one way round and you get the shape you drew. Go the other way and you get the whole planet except that shape.</p>
+      <p>The fix is to build the polygon, ask for the other reading with <code>ReorientObject()</code>, and keep whichever has the smaller area. A neighbourhood is always smaller than the rest of the Earth.</p>
+<pre><code>public string GetValidGeography(string area)
+{
+    var bboxWkt = SqlGeography.STGeomFromText(new SqlChars(area), 4326);
+
+    var g = bboxWkt.MakeValid();
+    var g2 = g.ReorientObject();
+
+    var geographyReturn = g.STArea() > g2.STArea() ? g2 : g;
+    return geographyReturn.STAsText().ToSqlString().Value;
+}</code></pre>
+      <p>A hand-drawn loop can also cross itself. <code>MakeValid()</code> runs first for that reason. In the tests, a bow-tie stroke comes back as two pieces, and listings inside either piece are found while the gap at the top is not.</p>
+
+      <h2>Searching inside the shape</h2>
+      <p>With a valid polygon, the search is two filters. The bounding box cuts the list down, then <code>STIntersects</code> answers the real question for the points that are left. The original article ran this over an empty <code>List&lt;Locations&gt;</code> as a placeholder. Here it runs over 200 sample listings loaded from a JSON file.</p>
+      <p>One thing I changed on the way: the old code built the WKT string by joining <code>Longitude + " " + Latitude</code>. On a machine whose culture writes decimals with a comma, that produces text SQL cannot parse. The new code formats with the invariant culture, and there is a test that runs under <code>de-DE</code>.</p>
+
+      <h2>.NET 10, and the Windows catch</h2>
+      <p>The original project targeted .NET Framework 4.7.2 and used <code>Microsoft.SqlServer.DacFx</code> and Entity Framework 6. The code never touched a database, so I dropped Entity Framework. <code>SqlGeography</code> now comes from the <code>Microsoft.SqlServer.Types</code> package, version 170. It loads fine on .NET 10.</p>
+      <p>The catch is its native half, which ships for Windows only (x64, x86 and arm64). On Linux or macOS the type cannot load. So the API has two engines behind one interface. <code>SqlGeographyEngine</code> is the code above. <code>NtsEngine</code> uses NetTopologySuite, runs anywhere, and is picked automatically when <code>SqlGeography</code> is not available. You can force one with the <code>Spatial:Engine</code> setting (<code>auto</code>, <code>sql</code> or <code>nts</code>).</p>
+      <p>NetTopologySuite does flat maths, so winding order cannot turn the shape inside out. The tests still run every case in both directions. They also run each case against both engines, and three loops drawn over the sample data return the same listing IDs from both. Points that sit almost exactly on an edge could differ, because SQL geography curves its edges around the globe and NetTopologySuite draws straight lines. For city-sized shapes I have not seen it matter.</p>
+
+      <h2>GitHub Pages cannot run C#</h2>
+      <p>The static version of this page is meant for GitHub Pages, which only serves files. When the page loads it asks <code>/api/info</code>. If a C# server answers, searches go there. If not, the page runs the same two filters in JavaScript: the bounding box, then ray casting. The results panel says which one answered. For the loop in the <em>Watch it draw</em> demo, the C# server and the browser both returned 60 listings.</p>
+
+      <h2>On a phone</h2>
+      <p>Dragging a finger normally pans the map, so drawing needs its own mode. The Draw button switches it on. While it is on, one finger draws and the page does not scroll. Switch it off and the map pans and zooms as usual. It is the same idea as the checkbox in the original, with bigger targets. The results come up as a sheet from the bottom, and after a search the map moves the shape into the part you can still see.</p>
+
+      <h2>Limits</h2>
+      <ul>
+        <li>The listings are random sample data around Austin, Texas.</li>
+        <li>Drawing needs a pointer. There is no keyboard way to draw a shape. <em>Watch it draw</em> shows the result without one.</li>
+        <li><code>SqlGeography</code> works on Windows only. Everywhere else the NetTopologySuite engine takes over.</li>
+        <li>OpenStreetMap's public tile server is meant for light use. Put a different tile provider behind anything with real traffic.</li>
+        <li>A shape that crosses the 180th meridian is not handled.</li>
+      </ul>
+
+      <h2>Run it</h2>
+<pre><code># the C# version: serves the page and the API
+dotnet run --project src/FreehandDrawing.Api
+
+# tests
+dotnet test
+node --test tests/spatial.test.mjs</code></pre>
+      <p>For the browser-only version, point any static file server at the <code>site</code> folder.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>Built with Leaflet and OpenStreetMap, with a .NET 10 search service behind it. The listings are made up.</p>
+    <p><a href="index.html#demo">Back to the demo</a> · <a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search">Source on GitHub</a></p>
+  </footer>
+</body>
+</html>
