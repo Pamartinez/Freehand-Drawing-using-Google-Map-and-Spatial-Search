@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1000" height="360" viewBox="0 40 1000 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc" id="architecture-root">
+      <title id="architecture-title">How a drawn shape is searched</title>
+      <desc id="architecture-desc">A stroke goes from the pointer through map-drawing.js to api.js, which asks the C# API; if it answers the C# API searches, otherwise pipeline.js searches in the browser, and both send matches to the results panel.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #architecture-root { --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace; }
+      #architecture-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #architecture-root .scroll { overflow-x: auto; }</style>
+          <pattern id="architecture-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="#2d3142" fill-opacity="0.10"/>
+          </pattern>
+          <marker id="architecture-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="architecture-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+          <marker id="architecture-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect x="0" y="40" width="1000" height="360" fill="#f5f5f5"/>
+        <rect x="0" y="40" width="1000" height="360" fill="url(#architecture-dots)" opacity="0.55"/>
+
+        <line x1="168" y1="190" x2="200" y2="190" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <line x1="328" y1="190" x2="360" y2="190" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <path d="M 428,158 V 118 Q 428,110 436,110 H 592" fill="none" stroke="#2e5aa8" stroke-width="1.2"  marker-end="url(#architecture-arrow-link)"/>
+        <path d="M 428,222 V 262 Q 428,270 436,270 H 592" fill="none" stroke="#4f5d75" stroke-width="1.2"  marker-end="url(#architecture-arrow)"/>
+        <path d="M 784,110 H 888 Q 896,110 896,118 V 158" fill="none" stroke="#4f5d75" stroke-width="1.2"  marker-end="url(#architecture-arrow)"/>
+        <path d="M 784,270 H 888 Q 896,270 896,262 V 222" fill="none" stroke="#4f5d75" stroke-width="1.2"  marker-end="url(#architecture-arrow)"/>
+        <rect x="470" y="92" width="84" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="512" y="101" fill="#2e5aa8" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">API ANSWERS</text>
+        <rect x="486" y="252" width="52" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="512" y="261" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">NO API</text>
+        <rect x="806" y="92" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="836" y="101" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MATCHES</text>
+        <rect x="806" y="252" width="60" height="12" rx="2" fill="#f5f5f5"/>
+        <text x="836" y="261" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">MATCHES</text>
+        <rect x="40" y="158" width="128" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="40" y="158" width="128" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <rect x="48" y="166" width="28" height="12" rx="2" fill="none" stroke="#5a6580" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="62" y="175" fill="#5a6580" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+        <text x="104" y="194" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Pointer</text>
+        <text x="104" y="210" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">mouse · finger · pen</text>
+        <rect x="200" y="158" width="128" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="200" y="158" width="128" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="208" y="166" width="24" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="220" y="175" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JS</text>
+        <text x="264" y="194" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">map-drawing.js</text>
+        <text x="264" y="210" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">stroke to ring</text>
+        <rect x="360" y="158" width="136" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="360" y="158" width="136" height="64" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <rect x="368" y="166" width="24" height="12" rx="2" fill="none" stroke="#bf4520" stroke-width="0.8" stroke-opacity="0.50"/>
+        <text x="380" y="175" fill="#bf4520" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JS</text>
+        <text x="428" y="194" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">api.js</text>
+        <text x="428" y="210" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">asks GET /api/info</text>
+        <rect x="592" y="70" width="192" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="592" y="70" width="192" height="80" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <rect x="600" y="78" width="28" height="12" rx="2" fill="none" stroke="#4f5d75" stroke-width="0.8" stroke-opacity="0.50"/>
+        <text x="614" y="87" fill="#4f5d75" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SRV</text>
+        <text x="688" y="106" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">C# API</text>
+        <text x="688" y="122" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">POST /api/search</text>
+        <text x="688" y="136" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">SqlGeography or NetTopologySuite</text>
+        <rect x="592" y="230" width="192" height="80" rx="6" fill="#f5f5f5"/>
+        <rect x="592" y="230" width="192" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="600" y="238" width="24" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="612" y="247" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JS</text>
+        <text x="688" y="266" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">pipeline.js</text>
+        <text x="688" y="282" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">JSTS in the browser</text>
+        <text x="688" y="296" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">GitHub Pages, no server</text>
+        <rect x="832" y="158" width="128" height="64" rx="6" fill="#f5f5f5"/>
+        <rect x="832" y="158" width="128" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <rect x="840" y="166" width="24" height="12" rx="2" fill="none" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.40"/>
+        <text x="852" y="175" fill="#2d3142" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">UI</text>
+        <text x="896" y="194" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Results</text>
+        <text x="896" y="210" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">list + pipeline panel</text>
+        <line x1="40" y1="340" x2="960" y2="340" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <text x="40" y="356" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+        <rect x="40" y="372" width="14" height="10" rx="2" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="60" y="380" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Input</text>
+        <rect x="130" y="372" width="14" height="10" rx="2" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="150" y="380" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Server or browser?</text>
+        <rect x="290" y="372" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="310" y="380" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Browser code</text>
+        <rect x="410" y="372" width="14" height="10" rx="2" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <text x="430" y="380" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">C# server</text>
+        <line x1="540" y1="378" x2="568" y2="378" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#architecture-arrow-link)"/>
+        <text x="576" y="380" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">HTTP call</text>
+        <line x1="690" y1="378" x2="718" y2="378" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#architecture-arrow)"/>
+        <text x="726" y="380" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Data flow</text>
+      </svg>
