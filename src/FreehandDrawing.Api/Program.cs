@@ -8,7 +8,10 @@ var builder = WebApplication.CreateBuilder(args);
 var siteRoot = Path.GetFullPath(builder.Configuration["SiteRoot"]
     ?? Path.Combine(builder.Environment.ContentRootPath, "..", "..", "site", "www"));
 
-builder.Services.AddSingleton(LocationStore.Load(Path.Combine(siteRoot, "data", "points.json")));
+var dataPath = Path.GetFullPath(builder.Configuration["DataPath"]
+    ?? Path.Combine(builder.Environment.ContentRootPath, "..", "..", "site", "data", "points.json"));
+
+builder.Services.AddSingleton(LocationStore.Load(dataPath));
 builder.Services.AddSingleton(SpatialEngines.Create(builder.Configuration["Spatial:Engine"]));
 builder.Services.AddSingleton<SearchService>();
 
@@ -29,9 +32,12 @@ app.MapPost("/api/search", (ApiGeographyInformation request, SearchService searc
     }
 });
 
-var files = new PhysicalFileProvider(siteRoot);
-app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = files });
-app.UseStaticFiles(new StaticFileOptions { FileProvider = files });
+if (Directory.Exists(siteRoot))
+{
+    var files = new PhysicalFileProvider(siteRoot);
+    app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = files });
+    app.UseStaticFiles(new StaticFileOptions { FileProvider = files });
+}
 
 app.Run();
 
