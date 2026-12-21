@@ -11,7 +11,7 @@ Freehand polygon search with C# spatial types on the server and JSTS in the brow
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Live demo](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)** · **[Article](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/#article)** · **[Run it locally](#getting-started)**
+**[Live demo](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)** · **[Article](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/?page=article)** · **[Run it locally](#getting-started)**
 
 ![The demo after the Watch it draw run: a loop around downtown Austin, 60 matching pins, and the results list](docs/screenshot-desktop.png)
 

@@ -8,6 +8,8 @@ const pickEngine = (): Engine => {
   return GOOGLE_MAPS_KEY ? 'google' : 'leaflet';
 };
 
+const isArticlePage = () => new URLSearchParams(location.search).get('page') === 'article';
+
 const loadScript = (src: string) => new Promise<void>((resolve, reject) => {
   const s = document.createElement('script');
   s.src = src;
@@ -33,8 +35,13 @@ async function startEngine(engine: Engine) {
 @Component({ tag: 'fh-app' })
 export class FhApp {
   @State() engine: Engine = pickEngine();
+  private article = isArticlePage();
 
-  componentDidLoad() {
+  async componentDidLoad() {
+    if (this.article) {
+      const { initTheme } = await import('../lib/theme.js');
+      return initTheme();
+    }
     startEngine(this.engine).catch((e) => {
       const status = document.getElementById('status');
       if (status) status.textContent = e.message;
@@ -42,6 +49,14 @@ export class FhApp {
   }
 
   render() {
+    if (this.article) {
+      return [
+        <fh-icons />,
+        <fh-topbar page="article" engine={this.engine} />,
+        <main id="top"><fh-article /></main>,
+        <fh-footer engine={this.engine} />,
+      ];
+    }
     return [
       <fh-icons />,
       <a class="skip" href="#demo">Skip to the demo</a>,
@@ -52,7 +67,6 @@ export class FhApp {
         <fh-pipeline />
         <fh-how />
         <fh-code engine={this.engine} />
-        <fh-article />
       </main>,
       <fh-footer engine={this.engine} />,
     ];

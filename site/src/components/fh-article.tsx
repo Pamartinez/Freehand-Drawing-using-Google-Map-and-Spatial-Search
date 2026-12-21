@@ -26,7 +26,7 @@ export class FhArticle {
   render() {
     return (
       <article class="prose" id="article">
-            <h2 class="article-title">Searching a map by drawing on it</h2>
+            <h1 class="article-title">Searching a map by drawing on it</h1>
 
             <h2>Why I built it</h2>
             <p>I built this for a website that already let people search by radius: pick a point, pick a distance, get everything inside the circle. The people running the site wanted something looser. They wanted visitors to draw the area they meant, freehand, right on the map. A circle is a poor fit for a neighbourhood, a stretch of river, or the half of town you would actually drive to.</p>

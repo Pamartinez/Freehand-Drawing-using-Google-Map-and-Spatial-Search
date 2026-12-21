@@ -12,7 +12,7 @@ export class FhFooter {
     return (
       <footer class="footer">
         <p>Built with {built}, with a .NET 10 search service behind it. The listings are made up.</p>
-        <p><a href="#article">Read the write-up</a> · <a href={REPO}>Source on GitHub</a></p>
+        <p><a href="?page=article">Read the write-up</a> · <a href={REPO}>Source on GitHub</a></p>
       </footer>
     );
   }
