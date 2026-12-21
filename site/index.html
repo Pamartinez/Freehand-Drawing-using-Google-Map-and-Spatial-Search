@@ -15,11 +15,9 @@
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     })();
   </script>
-  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/app.css">
-  <script src="vendor/leaflet/leaflet.js"></script>
   <script defer src="vendor/jsts/jsts.min.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/google/main.js"></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -47,6 +45,7 @@
       <a href="#how">How it works</a>
       <a href="#code">Code</a>
       <a href="article.html">Article</a>
+      <a href="leaflet.html">Leaflet</a>
       <a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search">GitHub</a>
     </nav>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode">
@@ -67,7 +66,7 @@
           </div>
           <ul class="facts">
             <li>200 sample listings</li>
-            <li>No API key</li>
+            <li>Google Maps</li>
             <li>Same flow as the C# code</li>
           </ul>
         </div>
@@ -145,7 +144,7 @@
 
     <section class="demo" id="demo" aria-label="Interactive demo">
       <div class="map-wrap" id="map-wrap">
-        <div id="map" role="application" aria-label="Map of Austin. Turn on Draw, then drag to outline an area."></div>
+        <div id="map" role="application" aria-label="Google map of Austin. Turn on Draw, then drag to outline an area."></div>
 
         <div class="panel" id="panel">
           <h2 class="panel-title">Draw an area</h2>
@@ -169,7 +168,7 @@
           <ul class="results" id="results-list"></ul>
           <p class="empty" id="results-empty">Draw an area and press Apply to list what's inside.</p>
           <p class="via" id="via" hidden></p>
-          <p class="credit">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+          <p class="credit">Map data &copy; Google</p>
         </div>
       </aside>
     </section>
@@ -237,7 +236,7 @@
           <p class="note">Pointer events cover mouse, touch and pen with one code path. While drawing, the map stops panning so the finger draws instead of dragging.</p>
           <pre><code>el.addEventListener('pointerdown', (e) =&gt; {
   if (!e.isPrimary || (e.pointerType === 'mouse' &amp;&amp; e.button !== 0)) return;
-  if (e.target.closest('.leaflet-control')) return;
+  if (e.target.closest('button, .gmnoprint, .gm-bundled-control')) return;
   e.preventDefault();
   el.setPointerCapture(e.pointerId);
   this.startStroke(at(e), e.pointerId);
@@ -248,7 +247,7 @@ el.addEventListener('pointermove', (e) =&gt; {
 });
 
 // On pointerup, finishStroke() thins the points, rejects shapes that are too small,
-// and turns the polyline into an L.polygon.</code></pre>
+// and turns the polyline into a google.maps.Polygon.</code></pre>
         </details>
         <details>
           <summary><span>Closing the ring and making it valid</span><span class="lang">C#</span></summary>
@@ -319,8 +318,8 @@ const matches = inBox.filter((c) =&gt;
   </main>
 
   <footer class="footer">
-    <p>Built with Leaflet and OpenStreetMap, with a .NET 10 search service behind it. The listings are made up.</p>
-    <p><a href="article.html">Read the write-up</a> · <a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search">Source on GitHub</a></p>
+    <p>Built with Google Maps, with a .NET 10 search service behind it. The listings are made up.</p>
+    <p><a href="article.html">Read the write-up</a> · <a href="leaflet.html">Leaflet version (no key)</a> · <a href="https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search">Source on GitHub</a></p>
   </footer>
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 **Draw a loop on a map. Get only the listings inside it.**
 
-Freehand polygon search with C# spatial types on the server and JSTS in the browser. Built on .NET 10, Leaflet and OpenStreetMap, with no API keys and no build step for the front end.
+Freehand polygon search with C# spatial types on the server and JSTS in the browser. Built on .NET 10 with Google Maps as the default map (add a key in `site/js/google/config.js`) and a Leaflet and OpenStreetMap version that needs no key (`site/leaflet.html`). No build step for the front end.
 
 [![CI](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/ci.yml/badge.svg)](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/ci.yml)
 [![Pages](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/pages.yml/badge.svg)](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)

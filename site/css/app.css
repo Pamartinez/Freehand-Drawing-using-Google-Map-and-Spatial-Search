@@ -139,6 +139,10 @@ button { font: inherit; color: inherit; }
 #map { position: absolute; inset: 0; background: var(--surface-2); z-index: 0; }
 .draw-on #map { touch-action: none; cursor: crosshair; }
 .draw-on #map .leaflet-grab, .draw-on #map .leaflet-interactive { cursor: crosshair; }
+.draw-on #map .gm-style { cursor: crosshair !important; }
+.draw-on #map, .draw-on #map * { touch-action: none !important; }
+.map-msg { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center; color: var(--text); }
+.map-msg a { color: var(--primary); font-weight: 600; }
 [data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.7); }
 [data-theme="dark"] .leaflet-container { background: #0e1a19; }
 .leaflet-container { font-family: var(--font); }

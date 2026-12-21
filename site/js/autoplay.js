@@ -31,7 +31,7 @@ export function loopPath() {
   ]);
 }
 
-const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2);
+export const easeInOut = (t) => (t < 0.5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2);
 
 // Runs fn(progress 0..1) every frame for `ms`, and stops early when the signal aborts.
 function frames(ms, fn, signal) {
@@ -47,9 +47,18 @@ function frames(ms, fn, signal) {
   });
 }
 
-const sleep = (ms, signal) => new Promise((resolve) => {
+export const sleep = (ms, signal) => new Promise((resolve) => {
   const id = setTimeout(resolve, ms);
   signal.addEventListener('abort', () => { clearTimeout(id); resolve(); }, { once: true });
+});
+
+export const leafletGeo = (map) => ({
+  latLng: (lat, lng) => L.latLng(lat, lng),
+  toPoint: (p) => map.latLngToContainerPoint(p),
+  async fit(path, { top, reduced }, signal) {
+    map.fitBounds(L.latLngBounds(path), { paddingTopLeft: [24, top], paddingBottomRight: [24, 24], animate: !reduced });
+    if (!reduced) await Promise.race([new Promise((r) => map.once('moveend', r)), sleep(1200, signal)]);
+  },
 });
 
 // Plays the drawing for you: the pointer glides in, draws the loop through the same
@@ -57,8 +66,8 @@ const sleep = (ms, signal) => new Promise((resolve) => {
 export class Autoplay {
   #abort = null;
 
-  constructor({ map, drawing, ghost, root, ui }) {
-    Object.assign(this, { map, drawing, ghost, root, ui });
+  constructor({ geo, drawing, ghost, root, ui }) {
+    Object.assign(this, { geo, drawing, ghost, root, ui });
   }
 
   get running() { return this.#abort !== null; }
@@ -69,7 +78,7 @@ export class Autoplay {
     if (this.running) return;
     this.#abort = new AbortController();
     const { signal } = this.#abort;
-    const { map, drawing, ghost, root, ui } = this;
+    const { geo, drawing, ghost, root, ui } = this;
 
     ui.resetAll();
     ui.setDrawMode(true);
@@ -77,14 +86,10 @@ export class Autoplay {
     ui.setPlaying(true);
 
     try {
-      const path = loopPath().map(([lat, lng]) => L.latLng(lat, lng));
+      const path = loopPath().map(([lat, lng]) => geo.latLng(lat, lng));
       const narrow = matchMedia('(max-width: 860px)').matches;
       const reduced = prefersReducedMotion();
-      map.fitBounds(L.latLngBounds(path), {
-        paddingTopLeft: [24, narrow ? 120 : 40], paddingBottomRight: [24, 24],
-        animate: !reduced,
-      });
-      await (reduced ? Promise.resolve() : Promise.race([new Promise((r) => map.once('moveend', r)), sleep(1200, signal)]));
+      await geo.fit(path, { top: narrow ? 120 : 40, reduced }, signal);
       if (signal.aborted) return;
 
       if (reduced) {
@@ -94,7 +99,7 @@ export class Autoplay {
         return;
       }
 
-      const at = (latlng) => map.latLngToContainerPoint(latlng);
+      const at = (latlng) => geo.toPoint(latlng);
       const place = (pt) => { ghost.style.transform = `translate(${pt.x}px, ${pt.y}px)`; };
       const start = at(path[0]);
 

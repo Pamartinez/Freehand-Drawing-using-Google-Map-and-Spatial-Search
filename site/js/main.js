@@ -1,32 +1,15 @@
 import { MapDrawing } from './map-drawing.js';
 import { ResultsPanel } from './results-panel.js';
 import { PipelinePanel } from './pipeline-panel.js';
-import { Autoplay, prefersReducedMotion } from './autoplay.js';
+import { Autoplay, leafletGeo, prefersReducedMotion } from './autoplay.js';
 import { detectServer, search, SearchError } from './api.js';
 import { initTheme } from './theme.js';
+import { mountActions } from './actions.js';
 
 const $ = (id) => document.getElementById(id);
 const AUSTIN = [30.285, -97.745];
 
-const ACTIONS = [
-  { id: 'draw', label: 'Draw', icon: 'i-pencil', cls: 'act-draw', toggle: true },
-  { id: 'apply', label: 'Apply', icon: 'i-check' },
-  { id: 'redraw', label: 'Redraw', icon: 'i-redo' },
-  { id: 'clear', label: 'Clear', icon: 'i-x' },
-];
-
-function renderAction({ id, label, icon, cls = '', toggle }) {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.id = `act-${id}`;
-  b.className = `act ${cls}`.trim();
-  if (toggle) { b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', 'false'); }
-  b.innerHTML = `<svg width="20" height="20" aria-hidden="true"><use href="#${icon}"/></svg><span>${label}</span>`;
-  return b;
-}
-
-const buttons = Object.fromEntries(ACTIONS.map((a) => [a.id, renderAction(a)]));
-$('actions').append(...Object.values(buttons));
+const buttons = mountActions($('actions'));
 
 const map = L.map('map', { zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5 }).setView(AUSTIN, 12);
 L.control.zoom({ position: 'topright' }).addTo(map);
@@ -192,7 +175,7 @@ drawing.addEventListener('cancel', () => { say('Stroke cancelled.'); syncButtons
 
 const ghost = $('ghost');
 const autoplay = new Autoplay({
-  map, drawing, ghost, root: demo,
+  geo: leafletGeo(map), drawing, ghost, root: demo,
   ui: {
     applyButton: buttons.apply,
     resetAll,
