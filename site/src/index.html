@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Freehand Search: draw an area on a map, get what's inside</title>
+  <meta name="description" content="Draw a loop on a map with a mouse or a finger and get only the places inside it. A .NET 10 and browser demo of freehand spatial search.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M7 20c3-9 6-11 9-8s3 7 9-1' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
+  <script defer src="vendor/jsts/jsts.min.js"></script>
+  <link rel="stylesheet" href="build/freehand.css">
+  <script type="module" src="build/freehand.esm.js"></script>
+</head>
+<body>
+  <fh-app></fh-app>
+</body>
+</html>

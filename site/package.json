@@ -1,0 +1,14 @@
+{
+  "name": "freehand-search-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "stencil build --dev --watch --serve",
+    "build": "stencil build",
+    "test": "node --test ../tests/spatial.test.mjs ../tests/pipeline.test.mjs"
+  },
+  "devDependencies": {
+    "@stencil/core": "^4.43.4",
+    "typescript": "^5.8.0"
+  }
+}

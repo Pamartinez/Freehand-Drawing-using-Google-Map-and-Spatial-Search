@@ -1,26 +1,59 @@
 import { MapDrawing } from './map-drawing.js';
-import { ResultsPanel } from './results-panel.js';
-import { PipelinePanel } from './pipeline-panel.js';
-import { Autoplay, leafletGeo, prefersReducedMotion } from './autoplay.js';
-import { detectServer, search, SearchError } from './api.js';
-import { initTheme } from './theme.js';
-import { mountActions } from './actions.js';
+import { ResultsPanel } from '../results-panel.js';
+import { PipelinePanel } from '../pipeline-panel.js';
+import { Autoplay, prefersReducedMotion, sleep } from '../autoplay.js';
+import { detectServer, search, SearchError } from '../api.js';
+import { initTheme } from '../theme.js';
+import { mountActions } from '../actions.js';
+import { loadGoogleMaps } from './loader.js';
+import { DARK_STYLE } from './dark-style.js';
 
+export async function start() {
 const $ = (id) => document.getElementById(id);
-const AUSTIN = [30.285, -97.745];
+const AUSTIN = { lat: 30.285, lng: -97.745 };
 
 const buttons = mountActions($('actions'));
-
-const map = L.map('map', { zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5 }).setView(AUSTIN, 12);
-L.control.zoom({ position: 'topright' }).addTo(map);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 19,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-}).addTo(map);
-
 const demo = $('demo');
+const say = (text) => { $('status').textContent = text; };
+
+initTheme();
+
+function showMapError(message) {
+  const box = document.createElement('div');
+  box.className = 'map-msg';
+  box.innerHTML = '<p></p><a href="leaflet.html">Open the demo that needs no key</a>';
+  box.querySelector('p').textContent = message;
+  $('map').replaceChildren(box);
+  say(message);
+  for (const b of Object.values(buttons)) b.disabled = true;
+}
+
+try {
+  await loadGoogleMaps();
+} catch (e) {
+  showMapError(e.message);
+  return;
+}
+
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+const map = new google.maps.Map($('map'), {
+  center: AUSTIN,
+  zoom: 12,
+  gestureHandling: 'greedy',
+  zoomControl: true,
+  zoomControlOptions: { position: google.maps.ControlPosition.RIGHT_CENTER },
+  mapTypeControl: false,
+  streetViewControl: false,
+  fullscreenControl: false,
+  clickableIcons: false,
+  styles: isDark() ? DARK_STYLE : null,
+});
+
 const drawing = new MapDrawing(map, demo);
+await drawing.ready;
+
 const markers = new Map();
+const tip = new google.maps.InfoWindow({ disableAutoPan: true });
 let locations = [];
 let matchedIds = new Set();
 let selectedId = null;
@@ -34,30 +67,40 @@ const panel = new ResultsPanel({
 
 const pipeline = new PipelinePanel({ list: $('pipeline-list'), summary: $('pipeline-summary'), via: $('pipeline-via') });
 
-const say = (text) => { $('status').textContent = text; };
-
 function tokens() {
   const css = getComputedStyle(document.documentElement);
   const get = (n) => css.getPropertyValue(n).trim();
   return { primary: get('--primary'), accent: get('--accent'), dim: get('--dim') };
 }
 
-function styleFor(id) {
-  const t = tokens();
-  if (id === selectedId) return { radius: 10, color: '#fff', weight: 3, fillColor: t.accent, fillOpacity: 1, opacity: 1 };
-  if (matchedIds.has(id)) return { radius: 7, color: '#fff', weight: 2, fillColor: t.primary, fillOpacity: 1, opacity: 1 };
-  if (matchedIds.size || applied) return { radius: 4, color: t.dim, weight: 1, fillColor: t.dim, fillOpacity: 0.3, opacity: 0.3 };
-  return { radius: 5, color: '#fff', weight: 1.5, fillColor: t.dim, fillOpacity: 0.85, opacity: 1 };
+function icon(scale, fill, fillOpacity, stroke, strokeWeight, strokeOpacity) {
+  return { path: google.maps.SymbolPath.CIRCLE, scale, fillColor: fill, fillOpacity, strokeColor: stroke, strokeWeight, strokeOpacity };
 }
 
-const restyle = () => markers.forEach((m, id) => m.setStyle(styleFor(id)).setRadius(styleFor(id).radius));
+function styleFor(id) {
+  const t = tokens();
+  if (id === selectedId) return icon(10, t.accent, 1, '#fff', 3, 1);
+  if (matchedIds.has(id)) return icon(7, t.primary, 1, '#fff', 2, 1);
+  if (matchedIds.size || applied) return icon(4, t.dim, 0.3, t.dim, 1, 0.3);
+  return icon(5, t.dim, 0.85, '#fff', 1.5, 1);
+}
+
+const paint = (id) => {
+  const m = markers.get(id);
+  m.setIcon(styleFor(id));
+  m.setZIndex(id === selectedId ? 3 : matchedIds.has(id) ? 2 : 1);
+};
+const restyle = () => markers.forEach((_, id) => paint(id));
 
 function addMarkers() {
-  const canvas = L.canvas({ padding: 0.3 });
   for (const loc of locations) {
-    const m = L.circleMarker([loc.latitude, loc.longitude], { renderer: canvas, ...styleFor(loc.id) }).addTo(map);
-    m.bindTooltip(`<strong>${loc.name}</strong><br>${loc.area} · ${loc.beds} bd · $${loc.priceK}K`, { direction: 'top', offset: [0, -6] });
-    m.on('click', () => { if (matchedIds.has(loc.id)) select(loc.id, false); });
+    const m = new google.maps.Marker({ map, position: { lat: loc.latitude, lng: loc.longitude }, icon: styleFor(loc.id) });
+    m.addListener('mouseover', () => {
+      tip.setContent(`<strong>${loc.name}</strong><br>${loc.area} · ${loc.beds} bd · $${loc.priceK}K`);
+      tip.open({ map, anchor: m });
+    });
+    m.addListener('mouseout', () => tip.close());
+    m.addListener('click', () => { if (matchedIds.has(loc.id)) select(loc.id, false); });
     markers.set(loc.id, m);
   }
 }
@@ -65,32 +108,31 @@ function addMarkers() {
 function select(id, fly) {
   const prev = selectedId;
   selectedId = id;
-  for (const k of [prev, id]) if (k != null) markers.get(k)?.setStyle(styleFor(k)).setRadius(styleFor(k).radius);
-  markers.get(id)?.bringToFront();
+  for (const k of [prev, id]) if (k != null) paint(k);
   panel.mark(id);
   if (fly) {
     const m = markers.get(id);
-    const zoom = Math.max(map.getZoom(), 15);
-    if (prefersReducedMotion()) map.setView(m.getLatLng(), zoom, { animate: false });
-    else map.flyTo(m.getLatLng(), zoom, { duration: 0.7 });
-    m.openTooltip();
+    map.panTo(m.getPosition());
+    map.setZoom(Math.max(map.getZoom(), 15));
+    tip.setContent(`<strong>${locations.find((l) => l.id === id).name}</strong>`);
+    tip.open({ map, anchor: m });
   }
 }
 
 function popIn(ids) {
-  if (prefersReducedMotion()) return restyle();
   restyle();
+  if (prefersReducedMotion()) return;
   [...ids].forEach((id, i) => {
     const m = markers.get(id);
-    const target = styleFor(id).radius;
-    m.setRadius(1);
+    const target = styleFor(id);
     const t0 = performance.now() + i * 14;
     const tick = (now) => {
       const t = Math.min(1, Math.max(0, (now - t0) / 280));
       const back = 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2;
-      m.setRadius(Math.max(1, target * back));
+      m.setIcon({ ...target, scale: Math.max(1, target.scale * back) });
       if (t < 1) requestAnimationFrame(tick);
     };
+    m.setIcon({ ...target, scale: 1 });
     requestAnimationFrame(tick);
   });
 }
@@ -132,12 +174,9 @@ function keepShapeVisible() {
   const sheet = $('sheet');
   const peek = parseFloat(getComputedStyle(sheet).getPropertyValue('--peek')) || 76;
   const covered = sheet.offsetHeight * (sheet.dataset.state === 'half' ? 0.5 : 0) - peek;
-  map.fitBounds(drawing.poly.getBounds(), {
-    paddingTopLeft: [24, 120],
-    paddingBottomRight: [24, Math.max(24, covered + 24)],
-    maxZoom: map.getZoom(),
-    animate: !prefersReducedMotion(),
-  });
+  map.setOptions({ maxZoom: map.getZoom() });
+  map.fitBounds(drawing.bounds, { top: 120, left: 24, right: 24, bottom: Math.max(24, covered + 24) });
+  google.maps.event.addListenerOnce(map, 'idle', () => map.setOptions({ maxZoom: null }));
 }
 
 async function apply() {
@@ -173,9 +212,19 @@ drawing.addEventListener('drawn', () => { say('Shape ready. Press Apply to searc
 drawing.addEventListener('toosmall', () => { say('That shape is too small. Try a bigger loop.'); syncButtons(); });
 drawing.addEventListener('cancel', () => { say('Stroke cancelled.'); syncButtons(); });
 
-const ghost = $('ghost');
+const geo = {
+  latLng: (lat, lng) => new google.maps.LatLng(lat, lng),
+  toPoint: (p) => drawing.projection.fromLatLngToContainerPixel(p),
+  async fit(path, { top }, signal) {
+    const bounds = new google.maps.LatLngBounds();
+    path.forEach((p) => bounds.extend(p));
+    map.fitBounds(bounds, { top, left: 24, right: 24, bottom: 24 });
+    await Promise.race([new Promise((r) => google.maps.event.addListenerOnce(map, 'idle', r)), sleep(1200, signal)]);
+  },
+};
+
 const autoplay = new Autoplay({
-  geo: leafletGeo(map), drawing, ghost, root: demo,
+  geo, drawing, ghost: $('ghost'), root: demo,
   ui: {
     applyButton: buttons.apply,
     resetAll,
@@ -192,14 +241,15 @@ $('stop').addEventListener('click', () => autoplay.stop());
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') autoplay.stop(); });
 $('try').addEventListener('click', () => { setTimeout(() => { if (!drawing.active && !autoplay.running) { setDrawMode(true); say('Draw mode is on. Drag across the map.'); } }, 300); });
 
-async function start() {
+document.addEventListener('themechange', () => { map.setOptions({ styles: isDark() ? DARK_STYLE : null }); restyle(); });
+
+try {
   const [res] = await Promise.all([fetch('data/points.json'), detectServer()]);
   locations = await res.json();
   addMarkers();
   syncButtons();
   say('Turn on Draw, then drag across the map.');
+} catch {
+  say('Could not load the sample data.');
 }
-
-start().catch(() => say('Could not load the sample data.'));
-initTheme();
-document.addEventListener('themechange', restyle);
+}

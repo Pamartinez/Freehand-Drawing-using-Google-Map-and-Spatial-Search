@@ -6,7 +6,7 @@ using FreehandDrawing.Api.Spatial;
 var builder = WebApplication.CreateBuilder(args);
 
 var siteRoot = Path.GetFullPath(builder.Configuration["SiteRoot"]
-    ?? Path.Combine(builder.Environment.ContentRootPath, "..", "..", "site"));
+    ?? Path.Combine(builder.Environment.ContentRootPath, "..", "..", "site", "www"));
 
 builder.Services.AddSingleton(LocationStore.Load(Path.Combine(siteRoot, "data", "points.json")));
 builder.Services.AddSingleton(SpatialEngines.Create(builder.Configuration["Spatial:Engine"]));

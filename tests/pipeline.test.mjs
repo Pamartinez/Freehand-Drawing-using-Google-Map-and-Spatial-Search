@@ -4,8 +4,8 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 
 globalThis.jsts = createRequire(import.meta.url)('../site/vendor/jsts/jsts.min.js');
-const { runPipeline, wktOf, isClockwise, areaKm2 } = await import('../site/js/pipeline.js');
-const { searchLocal } = await import('../site/js/spatial.js');
+const { runPipeline, wktOf, isClockwise, areaKm2 } = await import('../site/src/lib/pipeline.js');
+const { searchLocal } = await import('../site/src/lib/spatial.js');
 
 const points = JSON.parse(readFileSync(new URL('../site/data/points.json', import.meta.url), 'utf8'));
 const g = (lng, lat) => ({ longitude: lng, latitude: lat });

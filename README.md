@@ -4,14 +4,14 @@
 
 **Draw a loop on a map. Get only the listings inside it.**
 
-Freehand polygon search with C# spatial types on the server and JSTS in the browser. Built on .NET 10 with Google Maps as the default map (add a key in `site/js/google/config.js`) and a Leaflet and OpenStreetMap version that needs no key (`site/leaflet.html`). No build step for the front end.
+Freehand polygon search with C# spatial types on the server and JSTS in the browser. Built on .NET 10 with Google Maps as the default map (add a key in `site/src/lib/google/config.js`) and a Leaflet and OpenStreetMap fallback that needs no key. The front end is built with Stencil.
 
 [![CI](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/ci.yml/badge.svg)](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/ci.yml)
 [![Pages](https://github.com/Pamartinez/Freehand-Drawing-using-Google-Map-and-Spatial-Search/actions/workflows/pages.yml/badge.svg)](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Live demo](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)** · **[Article](site/article.html)** · **[Run it locally](#getting-started)**
+**[Live demo](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/)** · **[Article](https://pamartinez.github.io/Freehand-Drawing-using-Google-Map-and-Spatial-Search/#article)** · **[Run it locally](#getting-started)**
 
 ![The demo after the Watch it draw run: a loop around downtown Austin, 60 matching pins, and the results list](docs/screenshot-desktop.png)
 
@@ -67,7 +67,7 @@ The C# API runs these stages with `SqlGeography`, or NetTopologySuite where `Sql
 - **Watch it draw**, a scripted run of the whole flow with no pointer needed. It respects reduced-motion settings.
 - **Phone layout** with a Draw toggle, a results bottom sheet, and a map that stays still while you draw.
 - **Light and dark themes**.
-- **No keys, no CDN.** Leaflet and JSTS are vendored, and the tiles come from OpenStreetMap.
+- **Two maps, one page.** Google Maps is used when a key is set in `site/src/lib/google/config.js`, otherwise Leaflet and OpenStreetMap. Add `?map=leaflet` or `?map=google` to force one. Leaflet and JSTS are vendored.
 
 <div align="center">
 <img src="docs/screenshot-mobile.png" alt="The phone layout: control buttons on top, the drawn shape on the map, and the results sheet underneath" width="280">
@@ -104,7 +104,7 @@ dotnet run --project src/FreehandDrawing.Api
 
 Open the address it prints. The results panel says "Searched on the C# server".
 
-**Browser-only version.** Point any static file server at the `site` folder, for example `npx serve site`. The panel then says "Searched in your browser with JSTS".
+**Browser-only version.** Build the site (`cd site && npm ci && npm run build`), then point any static file server at `site/www`, for example `npx serve site/www`. The panel then says "Searched in your browser with JSTS".
 
 ## API
 
@@ -171,8 +171,10 @@ node --test tests/spatial.test.mjs tests/pipeline.test.mjs
 ## Project layout
 
 ```
-site/                       static page, article and sample data (site/data/points.json)
-  js/                       map-drawing, pipeline, pipeline-panel, results-panel, api, autoplay
+site/                       Stencil project (npm run build writes site/www)
+  src/components/           fh-app, fh-hero, fh-demo, fh-pipeline, fh-how, fh-code, fh-article, fh-footer
+  src/lib/                  map-drawing, pipeline, pipeline-panel, results-panel, api, autoplay; lib/google for Google Maps
+  data/                     sample data (site/data/points.json)
   vendor/                   Leaflet and JSTS, copied in
 src/FreehandDrawing.Api/    .NET 10 API
   Models/                   ApiGeographyInformation, ApiGeography, Location

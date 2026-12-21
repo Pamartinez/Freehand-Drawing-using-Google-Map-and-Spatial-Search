@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { searchLocal, toRing, thin } from '../site/js/spatial.js';
+import { searchLocal, toRing, thin } from '../site/src/lib/spatial.js';
 
 const square = [
   { latitude: 30.30, longitude: -97.90 },

@@ -308,7 +308,8 @@ path.closer { stroke: var(--primary); stroke-width: 2px; stroke-dasharray: 3 8; 
 
 /* Article */
 .prose { max-width: 720px; margin: 0 auto; padding: clamp(32px, 7vw, 72px) max(20px, env(safe-area-inset-left)) 24px; }
-.prose h1 { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 700; }
+.prose h1, .prose .article-title { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 700; }
+.prose .article-title { margin-top: 0; }
 .prose h2 { font-size: 1.4rem; margin-top: 2.4em; }
 .prose p, .prose ul { margin-top: 1em; }
 .prose ul { padding-left: 1.2em; }
@@ -385,3 +386,5 @@ pre, code { font-variant-ligatures: none; }
   .h-hit { fill: var(--primary); opacity: 1; transform: scale(1.4); }
   .t-draw { stroke-dashoffset: 0; }
 }
+
+fh-app, fh-icons, fh-topbar, fh-hero, fh-demo, fh-pipeline, fh-how, fh-code, fh-footer { display: contents; }
